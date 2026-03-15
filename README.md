@@ -16,9 +16,9 @@ addresses `0x5000`/`0x5001`.
 
 ## Contributing
 
-I use [asm6809](https://www.6809.org.uk/asm6809) to assemble this project.
+I use [Vasm](http://www.compilers.de/vasm.html) oldstyle to assemble this project.
 
-Currently, 6809Mon is over 256 bytes in size. I'm willing to accept any kind of space optimisations to
+Currently, 6809Mon is 265 bytes in size. I'm willing to accept any kind of space optimisations to
 fit this into a 256 byte limit like the original Wozmon, but not with much inter-dependent magic.
 I'm also not that familiar with the 6809. Features such as the direct page, and probably some other
 things, are left out which adds room for improvement in the future.

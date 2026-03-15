@@ -4,31 +4,31 @@
 ; Input buffer is placed at 0x0100 - 0x017F, with some variables at page zero.
 ; The stack is initialised to the top of RAM (16k), 0x03FF.
 ;
-; Assembled using 6809asm [https://www.6809.org.uk/asm6809].
+; Assembled using Vasm oldstyle [http://www.compilers.de/vasm.html].
 ;
 ; © 2026 Joey Smalen
 
 ; I/O mapping
-ACIA_CTRL equ $5000
-ACIA_DATA equ $5001
+ACIA_CTRL = $5000
+ACIA_DATA = $5001
 
 ; a = temporary
 ; b = lower byte text addr, mode
 ; x = text addr
 ; y = temporary counter
 
-h equ $0000
-l equ $0001
-xamh equ $0002
-xaml equ $0003
-sth equ $0004
-stl equ $0005
-xsaveh equ $0006
-xsavel equ $0007
+h = $0000
+l = $0001
+xamh = $0002
+xaml = $0003
+sth = $0004
+stl = $0005
+xsaveh = $0006
+xsavel = $0007
 
 ; 0x0100 - 0x017F = buffer
 
-            org $8000
+            .org $8000
 
 reset:
                   lds #$03FF                    ; sp = 0x3FF
@@ -191,15 +191,15 @@ acia_busy:        lda ACIA_CTRL                 ; load status register
                   puls a
                   rts
 
-            org $FFF0
+            .org $FFF0
 
-                  fdb reset
-                  fdb reset
-                  fdb reset
-                  fdb reset
-                  fdb reset
-                  fdb reset
-                  fdb reset
-                  fdb reset
+                  .word reset
+                  .word reset
+                  .word reset
+                  .word reset
+                  .word reset
+                  .word reset
+                  .word reset
+                  .word reset
 
-            end
+            .end
